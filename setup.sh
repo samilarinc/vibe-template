@@ -9,7 +9,13 @@ for cmd in git node npm; do
 done
 
 echo "==> msarinc-common (ortak tema/arayüz kütüphanesi) indiriliyor ve derleniyor..."
-git submodule update --init
+# A repository created with GitHub's "Use this template" may come without the submodule entry.
+if git ls-files --stage msarinc-common | grep -q '^160000'; then
+  git submodule update --init
+else
+  rm -rf msarinc-common
+  git submodule add https://github.com/samilarinc/msarinc-common.git msarinc-common
+fi
 npm run common:build
 
 echo "==> Paketler kuruluyor..."
