@@ -1,0 +1,44 @@
+# dependencies
+node_modules/
+
+# Expo
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+
+# Native (android/ and ios/ are generated from app.config.js)
+/ios
+/android
+.kotlin/
+*.orig.*
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.keystore
+*.apk
+*.aab
+
+# Metro
+.metro-health-check*
+
+# debug
+npm-debug.*
+
+# macOS
+.DS_Store
+*.pem
+
+# Secrets: never commit these
+.env
+.env*.local
+/credentials/
+
+# typescript
+*.tsbuildinfo
+
+# deploy hook
+.deploy.log
+.deploy.lock

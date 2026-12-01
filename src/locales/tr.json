@@ -1,0 +1,39 @@
+{
+  "app": {
+    "name": "Vibe Template",
+    "tagline": "Claude ile yapılmış bir uygulama"
+  },
+  "navigation": {
+    "back": "Geri",
+    "home": "Ana sayfa",
+    "account": "Hesap"
+  },
+  "home": {
+    "welcome": "Hoş geldin!",
+    "intro": "Bu, yeni projen için hazır bir başlangıç. Claude'a ne istediğini anlat, o bu ekranları senin için değiştirsin.",
+    "notes": "Notlarım",
+    "notesHint": "Supabase'e kaydedilen örnek liste",
+    "account": "Hesap",
+    "accountHint": "Giriş yap / çıkış yap"
+  },
+  "notes": {
+    "title": "Notlarım",
+    "placeholder": "Yeni not yaz...",
+    "add": "Ekle",
+    "empty": "Henüz not yok. İlk notunu yukarıdan ekle.",
+    "delete": "Sil",
+    "signInFirst": "Notlarını görmek için önce giriş yap.",
+    "goToAccount": "Giriş yap"
+  },
+  "account": {
+    "title": "Hesap",
+    "signedInAs": "Giriş yapıldı: {{email}}",
+    "signOut": "Çıkış yap",
+    "emailPlaceholder": "E-posta adresin",
+    "sendLink": "Giriş linki gönder",
+    "linkSent": "Link gönderildi. E-postandaki linke bu cihazda tıkla.",
+    "or": "veya",
+    "google": "Google ile giriş yap",
+    "notConfigured": "Supabase ayarlı değil: .env dosyasındaki EXPO_PUBLIC_SUPABASE_* değerlerini doldur (docs/02-supabase.md)."
+  }
+}

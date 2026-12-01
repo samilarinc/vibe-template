@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run typecheck)",
+      "Bash(npm run build:web)",
+      "Bash(npx tsc --noEmit)",
+      "Bash(npx expo export --platform web)",
+      "Bash(npx expo install:*)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git show:*)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./*.keystore)"
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+#!/bin/bash
+# Every commit on master deploys the web build (sync.sh) in the background, so the commit returns
+# at once. Skipped until DEPLOY_HOST is set in .env. Output goes to .deploy.log.
+
+[ "$(git symbolic-ref --short HEAD 2>/dev/null)" = "master" ] || exit 0
+
+root="$(git rev-parse --show-toplevel)"
+cd "$root" || exit 0
+grep -qE '^DEPLOY_HOST=.+' .env 2>/dev/null || exit 0
+
+short="$(git rev-parse --short HEAD)"
+nohup bash -c "echo \"[\$(date '+%F %T')] deploying $short\"; flock .deploy.lock ./sync.sh && echo \"[\$(date '+%F %T')] deployed $short\" || echo \"[\$(date '+%F %T')] DEPLOY FAILED $short\"" \
+    >>.deploy.log 2>&1 </dev/null &
+echo "post-commit: $short yayınlanıyor (arka planda, takip: tail -f .deploy.log)"
